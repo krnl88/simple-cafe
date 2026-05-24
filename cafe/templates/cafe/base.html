@@ -1,0 +1,25 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Django Cafe{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'cafe/style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'menu' %}">Menu</a>
+        <a href="{% url 'order' %}">Order</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+    <footer>
+        <p>&copy; 2026 Django Cafe. Built with Django.</p>
+    </footer>
+</body>
+</html>

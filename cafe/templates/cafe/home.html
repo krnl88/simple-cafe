@@ -1,0 +1,30 @@
+{% extends 'cafe/base.html' %}
+
+{% block title %}Home | Django Cafe{% endblock %}
+
+{% block content %}
+<header>
+    <h1>Welcome to Django Cafe</h1>
+    <p>Fresh coffee, homemade cakes, and cozy vibes.</p>
+</header>
+
+<section>
+    <h2>Featured Menu Items</h2>
+
+    <div class="menu-grid">
+        {% for item in featured_items %}
+            <div class="menu-card">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.description }}</p>
+                <p class="price">${{ item.price }}</p>
+            </div>
+        {% empty %}
+            <p>No featured items yet.</p>
+        {% endfor %}
+    </div>
+
+    <p>
+        <a class="button" href="{% url 'menu' %}">View Full Menu</a>
+    </p>
+</section>
+{% endblock %}

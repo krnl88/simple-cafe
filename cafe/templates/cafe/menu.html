@@ -1,0 +1,64 @@
+{% extends 'cafe/base.html' %}
+
+{% block title %}Menu | Django Cafe{% endblock %}
+
+{% block content %}
+<header>
+    <h1>Our Menu</h1>
+    <p>Explore our selection of cakes and drinks</p>
+</header>
+
+<section>
+    <h2>Cakes</h2>
+    <div class="menu-grid">
+        {% for item in cakes_items %}
+            <div class="menu-card">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.description }}</p>
+                <p class="price">${{ item.price }}</p>
+
+                {% if item.is_available %}
+                    <p class="available">Available</p>
+
+                    <form method="POST" action="{% url 'add_to_order' item.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Order</button>
+                    </form>
+
+                {% else %}
+                    <p class="unavailable">Not available</p>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p>No cake items yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+
+<section>
+    <h2>Drinks</h2>
+    <div class="menu-grid">
+        {% for item in drinks_items %}
+            <div class="menu-card">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.description }}</p>
+                <p class="price">${{ item.price }}</p>
+
+                {% if item.is_available %}
+                    <p class="available">Available</p>
+
+                    <form method="POST" action="{% url 'add_to_order' item.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Order</button>
+                    </form>
+                {% else %}
+                    <p class="unavailable">Not available</p>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p>No drinks items yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
